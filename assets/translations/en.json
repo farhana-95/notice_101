@@ -1,0 +1,45 @@
+{
+  "app": { "title": "Notice 101" },
+  "common": { "retry": "Retry" },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new": "New",
+    "save_failed": "Couldn't mark as read"
+  },
+  "filter": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "empty": {
+    "none_title": "No notices yet",
+    "none_message": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_message": "No unread notices right now",
+    "category_title": "Nothing here",
+    "category_message": "No notices in this category"
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "message": "Check your connection and try again."
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} m ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "menu": { "switch_language": "বাংলা" },
+  "debug": {
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save"
+  }
+}

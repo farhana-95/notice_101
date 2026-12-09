@@ -1,0 +1,45 @@
+{
+  "app": { "title": "নোটিস ১০১" },
+  "common": { "retry": "আবার চেষ্টা করুন" },
+  "notices": {
+    "title": "নোটিস",
+    "mark_all_read": "সব পড়া হয়েছে",
+    "new": "নতুন",
+    "save_failed": "পড়া হিসেবে চিহ্নিত করা যায়নি"
+  },
+  "filter": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "empty": {
+    "none_title": "এখনো কোনো নোটিস নেই",
+    "none_message": "আপনার স্কুলের নতুন নোটিস এখানে দেখা যাবে",
+    "caught_up_title": "আপনি সব নোটিস দেখে ফেলেছেন",
+    "caught_up_message": "এই মুহূর্তে কোনো অপঠিত নোটিস নেই",
+    "category_title": "এখানে কিছু নেই",
+    "category_message": "এই বিভাগে কোনো নোটিস নেই"
+  },
+  "error": {
+    "title": "নোটিস লোড করা যায়নি",
+    "message": "আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": "{} মিনিট আগে",
+    "hours_ago": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "menu": { "switch_language": "English" },
+  "debug": {
+    "fail_next_load": "পরের লোড ব্যর্থ করুন",
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন"
+  }
+}

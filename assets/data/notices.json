@@ -1,0 +1,101 @@
+{
+  "server_time": "2026-12-09T12:00:00Z",
+  "notices": [
+    {
+      "id": "n_001", "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The Model Test 3 exam routine is now available. Check your dates and prepare early.",
+      "body_bn": "মডেল টেস্ট ৩-এর পরীক্ষার রুটিন প্রকাশিত হয়েছে। তারিখগুলো দেখে আগে থেকেই প্রস্তুতি নিন।",
+      "published_at": "2026-12-09T10:00:00Z", "is_read": false
+    },
+    {
+      "id": "n_002", "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A Physics live class has been added on Thursday at 7 PM.",
+      "body_bn": "বৃহস্পতিবার রাত ৭টায় পদার্থবিজ্ঞানের একটি লাইভ ক্লাস যোগ করা হয়েছে।",
+      "published_at": "2026-12-08T09:00:00Z", "is_read": false
+    },
+    {
+      "id": "n_003", "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "2026-12-08T04:30:00Z", "is_read": false
+    },
+    {
+      "id": "n_004", "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "2026-12-07T15:00:00Z", "is_read": false
+    },
+    {
+      "id": "n_005", "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "2026-12-06T11:59:59Z", "is_read": true
+    },
+    {
+      "id": "n_006", "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please pay this month's fee by the 10th to avoid a late charge.",
+      "body_bn": "বিলম্ব ফি এড়াতে অনুগ্রহ করে এই মাসের ফি ১০ তারিখের মধ্যে পরিশোধ করুন।",
+      "published_at": "2026-12-05T08:00:00Z", "is_read": true
+    },
+    {
+      "id": "n_007", "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "2026-12-04T17:30:00Z", "is_read": true
+    },
+    {
+      "id": "n_008", "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "2026-12-03T19:00:00Z", "is_read": true
+    },
+    {
+      "id": "n_009", "category": "exams",
+      "title_en": "Model Test 1 results",
+      "title_bn": "মডেল টেস্ট ১-এর ফলাফল",
+      "body_en": "Results are out. Open the Results tab to see your score.",
+      "body_bn": "ফলাফল প্রকাশিত হয়েছে। আপনার নম্বর দেখতে ফলাফল ট্যাব খুলুন।",
+      "published_at": "2026-12-02T10:15:00Z", "is_read": false
+    },
+    {
+      "id": "n_010", "category": "general",
+      "title_en": "Library hours changed",
+      "title_bn": "লাইব্রেরির সময় পরিবর্তন",
+      "body_en": "The library will now open from 9 AM to 6 PM on weekdays.",
+      "body_bn": "লাইব্রেরি এখন থেকে কর্মদিবসে সকাল ৯টা থেকে সন্ধ্যা ৬টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "2026-11-30T07:00:00Z", "is_read": false
+    },
+    {
+      "id": "n_011", "category": "classes",
+      "title_en": "Assignment deadline extended",
+      "title_bn": "অ্যাসাইনমেন্টের সময়সীমা বাড়ানো হয়েছে",
+      "body_en": "The Chemistry assignment is now due on Sunday instead of Friday.",
+      "body_bn": "রসায়ন অ্যাসাইনমেন্ট জমা দেওয়ার সময় শুক্রবারের বদলে রবিবার পর্যন্ত বাড়ানো হয়েছে।",
+      "published_at": "2026-11-28T13:00:00Z", "is_read": true
+    },
+    {
+      "id": "n_012", "category": "general",
+      "title_en": "Sports day registration",
+      "title_bn": "ক্রীড়া দিবসের নিবন্ধন",
+      "body_en": "Register for sports day with your class teacher before Wednesday.",
+      "body_bn": "বুধবারের আগে শ্রেণি শিক্ষকের কাছে ক্রীড়া দিবসের জন্য নিবন্ধন করুন।",
+      "published_at": "2026-11-25T09:30:00Z", "is_read": true
+    }
+  ]
+}
