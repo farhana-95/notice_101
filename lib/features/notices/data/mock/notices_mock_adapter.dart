@@ -29,7 +29,10 @@ class MockNoticesAdapter implements HttpClientAdapter {
         jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
     final notices = [
       for (final json in (feed['notices'] as List).cast<Map<String, dynamic>>())
-        {...json, 'is_read': json['is_read'] == true || _readIds.contains(json['id'])},
+        {
+          ...json,
+          'is_read': json['is_read'] == true || _readIds.contains(json['id'])
+        },
     ];
 
     final path = options.path;

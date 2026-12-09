@@ -74,7 +74,8 @@ abstract final class AppTheme {
         backgroundColor: scheme.primary,
         textColor: scheme.onPrimary,
       ),
-      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme:
+          const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     );
   }
 }

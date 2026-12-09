@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

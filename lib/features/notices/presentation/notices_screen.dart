@@ -31,7 +31,8 @@ class NoticesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: unread > 0
-                ? () => runSave(ScaffoldMessenger.of(context), controller.markAllRead)
+                ? () => runSave(
+                    ScaffoldMessenger.of(context), controller.markAllRead)
                 : null,
             child: Text('notices.mark_all_read'.tr()),
           ),

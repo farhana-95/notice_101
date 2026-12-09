@@ -4,7 +4,8 @@ import 'package:notice_101/core/theme/app_spacing.dart';
 import 'package:notice_101/features/notices/domain/notice_filter.dart';
 
 class FilterChips extends StatelessWidget {
-  const FilterChips({super.key, required this.selected, required this.onSelected});
+  const FilterChips(
+      {super.key, required this.selected, required this.onSelected});
 
   final NoticeFilter selected;
   final ValueChanged<NoticeFilter> onSelected;

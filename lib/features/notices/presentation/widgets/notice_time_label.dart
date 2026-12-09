@@ -13,7 +13,8 @@ String noticeTimeLabel(DateTime publishedAt, String locale) {
   if (diff.inHours < 24) return 'time.hours_ago'.tr(args: ['${diff.inHours}']);
 
   final local = publishedAt.toLocal();
-  final days = DateUtils.dateOnly(now).difference(DateUtils.dateOnly(local)).inDays;
+  final days =
+      DateUtils.dateOnly(now).difference(DateUtils.dateOnly(local)).inDays;
   if (days == 1) return 'time.yesterday'.tr();
   if (days < 7) return DateFormat.E(locale).format(local);
   return DateFormat.MMMd(locale).format(local);

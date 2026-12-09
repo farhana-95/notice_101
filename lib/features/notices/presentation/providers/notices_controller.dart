@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notices_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -21,7 +22,8 @@ class NoticesController extends _$NoticesController {
   /// Optimistically marks one notice read. Returns false if the save failed
   /// and the notice was rolled back to unread.
   Future<bool> markRead(String id) async {
-    final notice = (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
+    final notice =
+        (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
     if (notice == null || notice.isRead || !_saving.add(id)) return true;
 
     _setRead({id}, isRead: true);

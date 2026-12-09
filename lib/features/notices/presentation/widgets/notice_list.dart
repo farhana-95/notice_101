@@ -55,7 +55,9 @@ class NoticeList extends ConsumerWidget {
                           notice: notice,
                           expanded: notice.id == expandedId,
                           onTap: () {
-                            ref.read(expandedNoticeIdProvider.notifier).toggle(notice.id);
+                            ref
+                                .read(expandedNoticeIdProvider.notifier)
+                                .toggle(notice.id);
                             // Only opening (not collapsing) marks the notice read.
                             if (notice.id != expandedId) {
                               runSave(

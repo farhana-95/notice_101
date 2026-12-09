@@ -1,0 +1,36 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'notice.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$NoticeImpl _$$NoticeImplFromJson(Map<String, dynamic> json) => _$NoticeImpl(
+      id: json['id'] as String,
+      category: $enumDecode(_$NoticeCategoryEnumMap, json['category']),
+      titleEn: json['title_en'] as String,
+      titleBn: json['title_bn'] as String,
+      bodyEn: json['body_en'] as String,
+      bodyBn: json['body_bn'] as String,
+      publishedAt: DateTime.parse(json['published_at'] as String),
+      isRead: json['is_read'] as bool,
+    );
+
+Map<String, dynamic> _$$NoticeImplToJson(_$NoticeImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'category': _$NoticeCategoryEnumMap[instance.category]!,
+      'title_en': instance.titleEn,
+      'title_bn': instance.titleBn,
+      'body_en': instance.bodyEn,
+      'body_bn': instance.bodyBn,
+      'published_at': instance.publishedAt.toIso8601String(),
+      'is_read': instance.isRead,
+    };
+
+const _$NoticeCategoryEnumMap = {
+  NoticeCategory.classes: 'classes',
+  NoticeCategory.exams: 'exams',
+  NoticeCategory.general: 'general',
+};
