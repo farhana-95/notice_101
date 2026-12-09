@@ -44,6 +44,8 @@
   "menu": { "switch_language": "English" },
   "debug": {
     "fail_next_load": "পরের লোড ব্যর্থ করুন",
-    "fail_next_save": "পরের সেভ ব্যর্থ করুন"
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন",
+    "show_empty": "খালি তালিকা দেখান",
+    "show_notices": "নোটিস আবার দেখান"
   }
 }

@@ -18,6 +18,10 @@ class NoticesScreen extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
     final controller = ref.read(noticesControllerProvider.notifier);
 
+    final hasNotices = notices.maybeWhen(
+      data: (list) => list.isNotEmpty,
+      orElse: () => false,
+    );
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -25,17 +29,20 @@ class NoticesScreen extends ConsumerWidget {
           children: [
             Text('notices.title'.tr()),
             const SizedBox(width: AppSpacing.sm),
-            Badge.count(count: unread, isLabelVisible: unread > 0),
+            if (hasNotices) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Badge.count(count: unread, isLabelVisible: unread > 0),
+            ],
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: unread > 0
-                ? () => runSave(
-                    ScaffoldMessenger.of(context), controller.markAllRead)
-                : null,
-            child: Text('notices.mark_all_read'.tr()),
-          ),
+          if (hasNotices)
+            TextButton(
+              onPressed: unread > 0
+                  ? () => runSave(ScaffoldMessenger.of(context), controller.markAllRead)
+                  : null,
+              child: Text('notices.mark_all_read'.tr()),
+            ),
           const OverflowMenu(),
         ],
       ),

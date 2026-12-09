@@ -7,6 +7,7 @@ part 'failure_switch.g.dart';
 class FailureSwitch {
   bool failNextLoad = false;
   bool failNextSave = false;
+  bool emptyList = false;
 
   bool takeLoadFailure() {
     final shouldFail = failNextLoad;
@@ -18,6 +19,11 @@ class FailureSwitch {
     final shouldFail = failNextSave;
     failNextSave = false;
     return shouldFail;
+  }
+
+  bool _take(bool value, void Function() reset) {
+    reset();
+    return value;
   }
 }
 

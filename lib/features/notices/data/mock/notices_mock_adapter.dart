@@ -38,6 +38,13 @@ class MockNoticesAdapter implements HttpClientAdapter {
     if (shouldFail) return _response(500, {'error': 'mock'});
 
     if (isGet && path == '/notices') {
+      if (_failures.emptyList) {
+        return _response(200, {
+          'server_time': feed['server_time'],
+          'notices': <Object>[],
+        });
+      }
+
       final notices = [
         for (final json in _noticeJson(feed)) {...json, 'is_read': _isRead[json['id']]},
       ];
