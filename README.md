@@ -19,7 +19,7 @@ Generated `*.g.dart` / `*.freezed.dart` files are **not** git-ignored, so commit
 
 | State | How |
 |---|---|
-| Loading | Launch the app: skeletons stay for the full 5 s (`MockNoticesAdapter.latency`). |
+| Loading | Launch the app: skeletons stay for the full 5 s (`MockNoticesAdapter.loadLatency`). |
 | Empty | Set `"notices": []` in `assets/data/notices.json` and relaunch. |
 | Error | Overflow menu (⋮) → **Fail next load**, then pull to refresh or relaunch. Tap **Retry** to recover. |
 | Rollback | Overflow menu → **Fail next save**, then open an unread notice or tap **Mark all read**. The item turns unread again and a snackbar offers Retry. |

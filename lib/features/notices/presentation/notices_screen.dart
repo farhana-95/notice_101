@@ -40,6 +40,7 @@ class NoticesScreen extends ConsumerWidget {
         ],
       ),
       body: notices.when(
+        skipLoadingOnRefresh: false,
         loading: () => const NoticesSkeleton(),
         error: (_, __) => StateView(
           icon: Icons.warning_amber_rounded,

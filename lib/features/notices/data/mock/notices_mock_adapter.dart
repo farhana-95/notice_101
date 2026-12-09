@@ -10,7 +10,7 @@ import 'package:notice_101/core/debug/failure_switch.dart';
 class MockNoticesAdapter implements HttpClientAdapter {
   MockNoticesAdapter(this._failures);
 
-  static const loadLatency = Duration(seconds: 5);
+  static const loadLatency = Duration(seconds: 3);
   static const saveLatency = Duration(milliseconds: 500);
   static const _asset = 'assets/data/notices.json';
   static final _readPath = RegExp(r'^/notices/([^/]+)/read$');
