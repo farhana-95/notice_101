@@ -15,6 +15,7 @@ _$NoticeImpl _$$NoticeImplFromJson(Map<String, dynamic> json) => _$NoticeImpl(
       bodyBn: json['body_bn'] as String,
       publishedAt: DateTime.parse(json['published_at'] as String),
       isRead: json['is_read'] as bool,
+      link: json['link'] as String?,
     );
 
 Map<String, dynamic> _$$NoticeImplToJson(_$NoticeImpl instance) =>
@@ -27,6 +28,7 @@ Map<String, dynamic> _$$NoticeImplToJson(_$NoticeImpl instance) =>
       'body_bn': instance.bodyBn,
       'published_at': instance.publishedAt.toIso8601String(),
       'is_read': instance.isRead,
+      'link': instance.link,
     };
 
 const _$NoticeCategoryEnumMap = {

@@ -45,29 +45,36 @@ class NoticeCard extends StatelessWidget {
                       Text(
                         notice.title(locale.languageCode),
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight:
-                              unread ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         '${noticeTimeLabel(notice.publishedAt, locale.toString())}'
-                        ' · ${'category.${notice.category.name}'.tr()}',
+                            ' · ${'category.${notice.category.name}'.tr()}',
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant),
                       ),
+                      if (notice.link case final link?)
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: Chip(
+                            avatar: const Icon(Icons.attach_file, size: 18),
+                            label: Text(Uri.tryParse(link)?.host ?? link),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        ),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 200),
                         alignment: Alignment.topLeft,
                         child: expanded
                             ? Padding(
-                                padding:
-                                    const EdgeInsets.only(top: AppSpacing.sm),
-                                child: Text(
-                                  notice.body(locale.languageCode),
-                                  style: theme.textTheme.bodyMedium,
-                                ),
-                              )
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: Text(
+                            notice.body(locale.languageCode),
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        )
                             : const SizedBox(width: double.infinity),
                       ),
                     ],

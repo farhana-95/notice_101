@@ -18,15 +18,15 @@ class NoticesRepositoryImpl implements NoticesRepository {
     // ("2 h ago") are correct whatever clock the server reports.
     final serverTime = DateTime.parse(data['server_time'] as String);
     final shift = DateTime.now().difference(serverTime);
-    final readIds = _local.readIds();
+    final overrides = _local.readOverrides();
 
     final notices = [
       for (final json in (data['notices'] as List).cast<Map<String, dynamic>>())
         Notice.fromJson(json),
     ].map(
-      (notice) => notice.copyWith(
+          (notice) => notice.copyWith(
         publishedAt: notice.publishedAt.add(shift),
-        isRead: notice.isRead || readIds.contains(notice.id),
+        isRead: overrides[notice.id] ?? notice.isRead,
       ),
     );
 
@@ -37,12 +37,18 @@ class NoticesRepositoryImpl implements NoticesRepository {
   @override
   Future<void> markRead(String id) async {
     await _dio.post<void>('/notices/$id/read');
-    await _local.addReadIds([id]);
+    await _local.saveRead([id], isRead: true);
+  }
+
+  @override
+  Future<void> markUnread(String id) async {
+    await _dio.post<void>('/notices/$id/unread');
+    await _local.saveRead([id], isRead: false);
   }
 
   @override
   Future<void> markAllRead(Set<String> ids) async {
     await _dio.post<void>('/notices/read-all');
-    await _local.addReadIds(ids);
+    await _local.saveRead(ids, isRead: true);
   }
 }

@@ -28,6 +28,7 @@ mixin _$Notice {
   String get bodyBn => throw _privateConstructorUsedError;
   DateTime get publishedAt => throw _privateConstructorUsedError;
   bool get isRead => throw _privateConstructorUsedError;
+  String? get link => throw _privateConstructorUsedError;
 
   /// Serializes this Notice to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -51,7 +52,8 @@ abstract class $NoticeCopyWith<$Res> {
       String bodyEn,
       String bodyBn,
       DateTime publishedAt,
-      bool isRead});
+      bool isRead,
+      String? link});
 }
 
 /// @nodoc
@@ -77,6 +79,7 @@ class _$NoticeCopyWithImpl<$Res, $Val extends Notice>
     Object? bodyBn = null,
     Object? publishedAt = null,
     Object? isRead = null,
+    Object? link = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -111,6 +114,10 @@ class _$NoticeCopyWithImpl<$Res, $Val extends Notice>
           ? _value.isRead
           : isRead // ignore: cast_nullable_to_non_nullable
               as bool,
+      link: freezed == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -130,7 +137,8 @@ abstract class _$$NoticeImplCopyWith<$Res> implements $NoticeCopyWith<$Res> {
       String bodyEn,
       String bodyBn,
       DateTime publishedAt,
-      bool isRead});
+      bool isRead,
+      String? link});
 }
 
 /// @nodoc
@@ -154,6 +162,7 @@ class __$$NoticeImplCopyWithImpl<$Res>
     Object? bodyBn = null,
     Object? publishedAt = null,
     Object? isRead = null,
+    Object? link = freezed,
   }) {
     return _then(_$NoticeImpl(
       id: null == id
@@ -188,6 +197,10 @@ class __$$NoticeImplCopyWithImpl<$Res>
           ? _value.isRead
           : isRead // ignore: cast_nullable_to_non_nullable
               as bool,
+      link: freezed == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -203,7 +216,8 @@ class _$NoticeImpl extends _Notice {
       required this.bodyEn,
       required this.bodyBn,
       required this.publishedAt,
-      required this.isRead})
+      required this.isRead,
+      this.link})
       : super._();
 
   factory _$NoticeImpl.fromJson(Map<String, dynamic> json) =>
@@ -225,10 +239,12 @@ class _$NoticeImpl extends _Notice {
   final DateTime publishedAt;
   @override
   final bool isRead;
+  @override
+  final String? link;
 
   @override
   String toString() {
-    return 'Notice(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead)';
+    return 'Notice(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead, link: $link)';
   }
 
   @override
@@ -245,13 +261,14 @@ class _$NoticeImpl extends _Notice {
             (identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn) &&
             (identical(other.publishedAt, publishedAt) ||
                 other.publishedAt == publishedAt) &&
-            (identical(other.isRead, isRead) || other.isRead == isRead));
+            (identical(other.isRead, isRead) || other.isRead == isRead) &&
+            (identical(other.link, link) || other.link == link));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, id, category, titleEn, titleBn,
-      bodyEn, bodyBn, publishedAt, isRead);
+      bodyEn, bodyBn, publishedAt, isRead, link);
 
   /// Create a copy of Notice
   /// with the given fields replaced by the non-null parameter values.
@@ -278,7 +295,8 @@ abstract class _Notice extends Notice {
       required final String bodyEn,
       required final String bodyBn,
       required final DateTime publishedAt,
-      required final bool isRead}) = _$NoticeImpl;
+      required final bool isRead,
+      final String? link}) = _$NoticeImpl;
   const _Notice._() : super._();
 
   factory _Notice.fromJson(Map<String, dynamic> json) = _$NoticeImpl.fromJson;
@@ -299,6 +317,8 @@ abstract class _Notice extends Notice {
   DateTime get publishedAt;
   @override
   bool get isRead;
+  @override
+  String? get link;
 
   /// Create a copy of Notice
   /// with the given fields replaced by the non-null parameter values.

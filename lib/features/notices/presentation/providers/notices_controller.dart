@@ -21,17 +21,16 @@ class NoticesController extends _$NoticesController {
 
   /// Optimistically marks one notice read. Returns false if the save failed
   /// and the notice was rolled back to unread.
-  Future<bool> markRead(String id) async {
-    final notice =
-        (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
-    if (notice == null || notice.isRead || !_saving.add(id)) return true;
+  Future<bool> setRead(String id, {required bool isRead}) async {
+    final notice = (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
+    if (notice == null || notice.isRead == isRead || !_saving.add(id)) return true;
 
-    _setRead({id}, isRead: true);
+    _setRead({id}, isRead: isRead);
     try {
-      await _repository.markRead(id);
+      await (isRead ? _repository.markRead(id) : _repository.markUnread(id));
       return true;
     } catch (_) {
-      _setRead({id}, isRead: false);
+      _setRead({id}, isRead: !isRead);
       return false;
     } finally {
       _saving.remove(id);

@@ -3,6 +3,7 @@
   "notices": [
     {
       "id": "n_001", "category": "exams",
+      "link": "https://school.example.com/exam-routine.pdf",
       "title_en": "Exam routine published",
       "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
       "body_en": "The Model Test 3 exam routine is now available. Check your dates and prepare early.",
@@ -59,6 +60,7 @@
     },
     {
       "id": "n_008", "category": "classes",
+      "link": "https://school.example.com/recordings/english-class",
       "title_en": "Live class recording available",
       "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
       "body_en": "Yesterday's English class recording is now available.",

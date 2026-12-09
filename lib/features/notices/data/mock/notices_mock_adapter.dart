@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -13,10 +12,10 @@ class MockNoticesAdapter implements HttpClientAdapter {
   static const loadLatency = Duration(seconds: 5);
   static const saveLatency = Duration(milliseconds: 500);
   static const _asset = 'assets/data/notices.json';
-  static final _readPath = RegExp(r'^/notices/([^/]+)/read$');
+  static final _savePath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
   final FailureSwitch _failures;
-  final _readIds = <String>{};
+  final _isRead = <String, bool>{};
   Map<String, dynamic>? _feed;
 
   @override
@@ -28,21 +27,20 @@ class MockNoticesAdapter implements HttpClientAdapter {
     final path = options.path;
     final isGet = options.method == 'GET';
 
-
+    // Read the debug switch when the request starts, so a save that is
+    // already in flight cannot consume a failure meant for the next one.
     final shouldFail =
     isGet ? _failures.takeLoadFailure() : _failures.takeSaveFailure();
 
     await Future<void>.delayed(isGet ? loadLatency : saveLatency);
-    final feed = _feed ??=
-    jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
-    final notices = [
-      for (final json in (feed['notices'] as List).cast<Map<String, dynamic>>())
-        {...json, 'is_read': json['is_read'] == true || _readIds.contains(json['id'])},
-    ];
+    final feed = await _loadFeed();
 
     if (shouldFail) return _response(500, {'error': 'mock'});
 
     if (isGet && path == '/notices') {
+      final notices = [
+        for (final json in _noticeJson(feed)) {...json, 'is_read': _isRead[json['id']]},
+      ];
       final onlyUnread = options.queryParameters['filter'] == 'unread';
       return _response(200, {
         'server_time': feed['server_time'],
@@ -53,19 +51,34 @@ class MockNoticesAdapter implements HttpClientAdapter {
     }
 
     if (!isGet && path == '/notices/read-all') {
-      final unread = notices.where((n) => n['is_read'] == false).toList();
-      _readIds.addAll(unread.map((n) => n['id'] as String));
-      return _response(200, {'updated': unread.length});
+      final updated = _isRead.values.where((isRead) => !isRead).length;
+      _isRead.updateAll((_, __) => true);
+      return _response(200, {'updated': updated});
     }
 
-    final id = _readPath.firstMatch(path)?.group(1);
-    if (!isGet && id != null) {
-      _readIds.add(id);
-      return _response(200, {'id': id, 'is_read': true});
+    final match = _savePath.firstMatch(path);
+    if (!isGet && match != null) {
+      final id = match.group(1)!;
+      final isRead = match.group(2) == 'read';
+      _isRead[id] = isRead;
+      return _response(200, {'id': id, 'is_read': isRead});
     }
 
     return _response(404, {'error': 'not_found'});
   }
+
+  Future<Map<String, dynamic>> _loadFeed() async {
+    if (_feed case final feed?) return feed;
+    final feed =
+    jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
+    for (final json in _noticeJson(feed)) {
+      _isRead[json['id'] as String] = json['is_read'] as bool;
+    }
+    return _feed = feed;
+  }
+
+  List<Map<String, dynamic>> _noticeJson(Map<String, dynamic> feed) =>
+      (feed['notices'] as List).cast<Map<String, dynamic>>();
 
   ResponseBody _response(int status, Map<String, dynamic> body) {
     return ResponseBody.fromString(

@@ -1,11 +1,15 @@
 {
   "app": { "title": "Notice 101" },
-  "common": { "retry": "Retry" },
+  "common": { "retry": "Retry","undo": "Undo"  },
   "notices": {
     "title": "Notices",
     "mark_all_read": "Mark all read",
     "new": "New",
-    "save_failed": "Couldn't mark as read"
+    "save_failed": "Couldn't mark as read",
+    "mark_read": "Mark read",
+    "mark_unread": "Mark unread",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread"
   },
   "filter": {
     "all": "All",
