@@ -10,7 +10,8 @@ import 'package:notice_101/core/debug/failure_switch.dart';
 class MockNoticesAdapter implements HttpClientAdapter {
   MockNoticesAdapter(this._failures);
 
-  static const latency = Duration(seconds: 5);
+  static const loadLatency = Duration(seconds: 5);
+  static const saveLatency = Duration(milliseconds: 500);
   static const _asset = 'assets/data/notices.json';
   static final _readPath = RegExp(r'^/notices/([^/]+)/read$');
 
@@ -20,26 +21,28 @@ class MockNoticesAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    await Future<void>.delayed(latency);
-    final feed = _feed ??=
-        jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
-    final notices = [
-      for (final json in (feed['notices'] as List).cast<Map<String, dynamic>>())
-        {
-          ...json,
-          'is_read': json['is_read'] == true || _readIds.contains(json['id'])
-        },
-    ];
-
+      RequestOptions options,
+      Stream<Uint8List>? requestStream,
+      Future<void>? cancelFuture,
+      ) async {
     final path = options.path;
     final isGet = options.method == 'GET';
 
+
+    final shouldFail =
+    isGet ? _failures.takeLoadFailure() : _failures.takeSaveFailure();
+
+    await Future<void>.delayed(isGet ? loadLatency : saveLatency);
+    final feed = _feed ??=
+    jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
+    final notices = [
+      for (final json in (feed['notices'] as List).cast<Map<String, dynamic>>())
+        {...json, 'is_read': json['is_read'] == true || _readIds.contains(json['id'])},
+    ];
+
+    if (shouldFail) return _response(500, {'error': 'mock'});
+
     if (isGet && path == '/notices') {
-      if (_failures.takeLoadFailure()) return _response(500, {'error': 'mock'});
       final onlyUnread = options.queryParameters['filter'] == 'unread';
       return _response(200, {
         'server_time': feed['server_time'],
@@ -47,10 +50,6 @@ class MockNoticesAdapter implements HttpClientAdapter {
             ? notices.where((n) => n['is_read'] == false).toList()
             : notices,
       });
-    }
-
-    if (!isGet && _failures.takeSaveFailure()) {
-      return _response(500, {'error': 'mock'});
     }
 
     if (!isGet && path == '/notices/read-all') {
