@@ -1,30 +1,97 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:notice_101/core/network/connectivity.dart';
+import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notices_repository.dart';
+import 'package:notice_101/features/notices/presentation/providers/notices_controller.dart';
 
-import 'package:notice_101/main.dart';
+class _FakeRepository implements NoticesRepository {
+  bool failSaves = false;
+  int markReadCalls = 0;
+
+  final _notices = [
+    Notice(
+      id: 'a',
+      category: NoticeCategory.exams,
+      titleEn: 'Exam',
+      titleBn: 'পরীক্ষা',
+      bodyEn: 'Body',
+      bodyBn: 'বিবরণ',
+      publishedAt: DateTime(2026),
+      isRead: false,
+    ),
+  ];
+
+  @override
+  Future<List<Notice>> fetchNotices() async => _notices;
+
+  @override
+  Future<void> markRead(String id) async {
+    markReadCalls++;
+    if (failSaves) throw Exception('save failed');
+  }
+
+  @override
+  Future<void> markUnread(String id) async {
+    if (failSaves) throw Exception('save failed');
+  }
+
+  @override
+  Future<void> markAllRead(Set<String> ids) async {
+    if (failSaves) throw Exception('save failed');
+  }
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  late _FakeRepository repository;
+  late ProviderContainer container;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUp(() async {
+    repository = _FakeRepository();
+    container = ProviderContainer(
+      overrides: [
+        noticesRepositoryProvider.overrideWithValue(repository),
+        isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(noticesControllerProvider, (_, __) {});
+    await container.read(noticesControllerProvider.future);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  bool isRead() =>
+      container.read(noticesControllerProvider).requireValue.single.isRead;
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('marks a notice read and the unread count drops', () async {
+    final saved = await container
+        .read(noticesControllerProvider.notifier)
+        .setRead('a', isRead: true);
+
+    expect(saved, isTrue);
+    expect(isRead(), isTrue);
+    expect(container.read(unreadCountProvider), 0);
+  });
+
+  test('rolls back to unread when the save fails', () async {
+    repository.failSaves = true;
+
+    final saved = await container
+        .read(noticesControllerProvider.notifier)
+        .setRead('a', isRead: true);
+
+    expect(saved, isFalse);
+    expect(isRead(), isFalse);
+    expect(container.read(unreadCountProvider), 1);
+  });
+
+  test('a double tap saves only once', () async {
+    final controller = container.read(noticesControllerProvider.notifier);
+
+    await Future.wait([
+      controller.setRead('a', isRead: true),
+      controller.setRead('a', isRead: true),
+    ]);
+
+    expect(repository.markReadCalls, 1);
   });
 }

@@ -20,11 +20,6 @@ class FailureSwitch {
     failNextSave = false;
     return shouldFail;
   }
-
-  bool _take(bool value, void Function() reset) {
-    reset();
-    return value;
-  }
 }
 
 @Riverpod(keepAlive: true)

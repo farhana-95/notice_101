@@ -13,19 +13,18 @@ flutter analyze && dart format .
 flutter run
 ```
 
-Generated `*.g.dart` / `*.freezed.dart` files are **not** git-ignored, so commit them after the first build and reviewers can run the app without code generation.
 
 ## Verifying the states
 
 | State | How |
 |---|---|
-| Loading | Launch the app: skeletons stay for the full 5 s (`MockNoticesAdapter.loadLatency`). |
-| Empty | Set `"notices": []` in `assets/data/notices.json` and relaunch. |
+| Loading | Launch the app: skeletons stay for the full 5 s. Loading state also shown during `Show empty List` and `Show notices again` on the overflow menu (⋮) at the top right of the screen.|
+| Empty | Empty state is handled in the notice screen but to test manually, added `Show empty list` in the overflow menu (⋮). |
 | Error | Overflow menu (⋮) → **Fail next load**, then pull to refresh or relaunch. Tap **Retry** to recover. |
 | Rollback | Overflow menu → **Fail next save**, then open an unread notice or tap **Mark all read**. The item turns unread again and a snackbar offers Retry. |
 | Unread empty | Mark everything read, then select the **Unread** chip: "You're all caught up". |
 
-The debug switches only appear in debug builds. The API is an in-app mock, so toggling the device's internet does not affect it; the "Fail next load" switch stands in for that.
+The debug switches only appear in debug builds.
 
 ## Architecture
 
@@ -42,28 +41,29 @@ lib/
 
 ## Key decisions
 
-- **Screens never import the data layer.** `noticesRepositoryProvider` lives in `domain` and throws by default; `main.dart` overrides it with the Dio-backed implementation.
-- **Dio mock adapter** serves all four endpoints from `assets/data/notices.json` after a 5 s delay and holds read flags in memory. The repository also persists read ids in `shared_preferences` and overlays them on every fetch, so state survives restarts.
-- **Optimistic updates live in one `AsyncNotifier`.** `markRead` / `markAllRead` update state first, call the repository, and roll back only the affected ids on failure. They return `bool`; the UI turns `false` into the Retry snackbar. A per-id in-flight set plus the already-read check protects against double taps.
-- **Filtering is client-side** (`NoticeFilter.matches`), so the Unread list and badge update the moment a notice is read.
-- **Unread is not colour-only:** bold title + a "New" text label; read items fade to 60% opacity.
-- **Timestamps:** the mock `server_time` is used to shift `published_at` onto the device clock, so "2 h ago" stays correct.
-- **One model, no DTO:** `Notice` is a freezed class with `fromJson` (snake_case via `build.yaml`) to avoid a duplicate DTO layer for a small feature.
-- No hard-coded user text (`easy_localization`), and all colours and spacing come from the theme.
+- **Clean layers.** Each feature has `data`, `domain` and `presentation` folders. Screens only talk to the repository interface in `domain`, never to the data layer. `main.dart` is the only place that connects the two.
+- **Mock API through Dio.** A Dio adapter answers the API calls from `assets/data/notices.json`. Loading takes 5 seconds, saving takes 0.5 seconds.
+- **Read state survives restarts.** The repository saves each notice's read or unread choice in `shared_preferences` and applies it on every load.
+- **Instant updates with rollback.** One controller updates the screen first, then saves. If the save fails, only that notice goes back and a snackbar offers Retry. Taps are ignored while a save is in progress, so double taps do nothing.
+- **Unread is clear without colour.** Unread notices have a bold title and a "New" label. Read notices fade.
+- **Filtering happens in the app.** The Unread list and badge update the moment a notice is read.
+- **Error state follows the real connection.** The app listens to connectivity, so turning the internet off shows the error screen straight away, and Retry loads again.
+- **Demo helpers (debug builds only).** The ⋮ menu can fail the next load or save once, and can show an empty list.
+- **Theme and text.** All text goes through `easy_localization` (English and Bangla), and colours and spacing come from the theme (light and dark).
 
 ## What I cut
 
-- Swipe to mark read/unread, and attachment chips (optional bonus items).
-- Unit/widget tests.
-- The mock's `?filter=unread` endpoint exists but the app does not call it, because filtering is local.
+- **Full test coverage.** Tests cover only the controller: optimistic update, rollback on a failed save, and double taps. The repository, mock API and screens are untested.
+- **Unused endpoint.** The mock supports `GET /notices?filter=unread`, but the app filters locally and doesn't call it.
+
+Everything in the brief's must-have list and all three bonus features are done: category filter chips, swipe to mark read or unread with undo, and the attachment chip.
 
 ## With more time
 
-- Controller and repository tests (rollback, double-tap, restart persistence) and golden tests for the three states.
-- Swipe actions with undo, and attachment chips.
-- A real repository swap behind the same interface, with proper failure types instead of a catch-all.
-- Persist the chosen language and selected filter.
-
+- Test the repository (read state kept after a restart) and add widget tests for the loading, empty and error states.
+- Retry the load automatically when the connection returns, instead of waiting for the Retry tap.
+- Remember the chosen language and filter between launches.
+- Use specific error types, such as offline and server error, instead of one general failure.
 ## AI usage log
 
 All prompts are listed one by one in [`docs/ai_prompts.md`](docs/ai_prompts.md).

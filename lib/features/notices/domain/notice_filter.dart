@@ -4,14 +4,12 @@ enum NoticeFilter {
   all,
   unread,
   exams,
-  classes,
-  general;
+  classes;
 
   bool matches(Notice notice) => switch (this) {
         all => true,
         unread => !notice.isRead,
         exams => notice.category == NoticeCategory.exams,
         classes => notice.category == NoticeCategory.classes,
-        general => notice.category == NoticeCategory.general,
       };
 }
