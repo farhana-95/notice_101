@@ -22,7 +22,7 @@ final unreadCountProvider = AutoDisposeProvider<int>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef UnreadCountRef = AutoDisposeProviderRef<int>;
-String _$noticesControllerHash() => r'95a21587b7319fc4e5417554c4d0eaa3ee34d098';
+String _$noticesControllerHash() => r'017b64c7134f235abe654f29462e3ddf097bc076';
 
 /// See also [NoticesController].
 @ProviderFor(NoticesController)

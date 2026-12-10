@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notices_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
+import 'package:notice_101/core/network/connectivity.dart';
 part 'notices_controller.g.dart';
 
 @riverpod
@@ -13,7 +13,15 @@ class NoticesController extends _$NoticesController {
   NoticesRepository get _repository => ref.read(noticesRepositoryProvider);
 
   @override
-  Future<List<Notice>> build() => _repository.fetchNotices();
+  Future<List<Notice>> build() {
+    // Losing the connection shows the error state straight away.
+    ref.listen(isOnlineProvider, (_, next) {
+      if (next.valueOrNull == false) {
+        state = AsyncError('offline', StackTrace.current);
+      }
+    });
+    return _repository.fetchNotices();
+  }
 
   Future<void> refresh() async {
     state = await AsyncValue.guard(_repository.fetchNotices);

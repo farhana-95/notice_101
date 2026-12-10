@@ -1,5 +1,5 @@
 import 'dart:convert';
-
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:notice_101/core/debug/failure_switch.dart';
@@ -35,7 +35,9 @@ class MockNoticesAdapter implements HttpClientAdapter {
     await Future<void>.delayed(isGet ? loadLatency : saveLatency);
     final feed = await _loadFeed();
 
-    if (shouldFail) return _response(500, {'error': 'mock'});
+    if (shouldFail || !await _isOnline()) {
+      return _response(500, {'error': 'mock'});
+    }
 
     if (isGet && path == '/notices') {
       if (_failures.emptyList) {
@@ -72,6 +74,18 @@ class MockNoticesAdapter implements HttpClientAdapter {
     }
 
     return _response(404, {'error': 'not_found'});
+  }
+
+  /// The data is local, so check the device is really online to make the
+  /// brief's "turn off the internet" error test work.
+  Future<bool> _isOnline() async {
+    try {
+      final result = await InternetAddress.lookup('example.com')
+          .timeout(const Duration(seconds: 3));
+      return result.isNotEmpty;
+    } on Exception {
+      return false;
+    }
   }
 
   Future<Map<String, dynamic>> _loadFeed() async {
