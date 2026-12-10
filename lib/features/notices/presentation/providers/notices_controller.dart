@@ -3,6 +3,7 @@ import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notices_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:notice_101/core/network/connectivity.dart';
+
 part 'notices_controller.g.dart';
 
 @riverpod
@@ -30,8 +31,10 @@ class NoticesController extends _$NoticesController {
   /// Optimistically marks one notice read. Returns false if the save failed
   /// and the notice was rolled back to unread.
   Future<bool> setRead(String id, {required bool isRead}) async {
-    final notice = (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
-    if (notice == null || notice.isRead == isRead || !_saving.add(id)) return true;
+    final notice =
+        (state.valueOrNull ?? []).where((n) => n.id == id).firstOrNull;
+    if (notice == null || notice.isRead == isRead || !_saving.add(id))
+      return true;
 
     _setRead({id}, isRead: isRead);
     try {

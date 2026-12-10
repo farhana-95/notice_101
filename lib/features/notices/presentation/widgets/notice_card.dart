@@ -45,13 +45,14 @@ class NoticeCard extends StatelessWidget {
                       Text(
                         notice.title(locale.languageCode),
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight:
+                              unread ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         '${noticeTimeLabel(notice.publishedAt, locale.toString())}'
-                            ' · ${'category.${notice.category.name}'.tr()}',
+                        ' · ${'category.${notice.category.name}'.tr()}',
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant),
                       ),
@@ -69,12 +70,13 @@ class NoticeCard extends StatelessWidget {
                         alignment: Alignment.topLeft,
                         child: expanded
                             ? Padding(
-                          padding: const EdgeInsets.only(top: AppSpacing.sm),
-                          child: Text(
-                            notice.body(locale.languageCode),
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        )
+                                padding:
+                                    const EdgeInsets.only(top: AppSpacing.sm),
+                                child: Text(
+                                  notice.body(locale.languageCode),
+                                  style: theme.textTheme.bodyMedium,
+                                ),
+                              )
                             : const SizedBox(width: double.infinity),
                       ),
                     ],

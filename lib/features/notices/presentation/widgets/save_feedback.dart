@@ -6,11 +6,11 @@ const _snackBarDuration = Duration(seconds: 4);
 /// Runs a save. On failure, shows a kind snackbar offering Retry. On success,
 /// shows an Undo snackbar when [undo] is given.
 Future<void> runSave(
-    ScaffoldMessengerState messenger,
-    Future<bool> Function() save, {
-      String? undoMessage,
-      Future<bool> Function()? undo,
-    }) async {
+  ScaffoldMessengerState messenger,
+  Future<bool> Function() save, {
+  String? undoMessage,
+  Future<bool> Function()? undo,
+}) async {
   if (await save()) {
     if (undoMessage != null && undo != null) {
       _show(
@@ -27,18 +27,19 @@ Future<void> runSave(
     messenger,
     message: 'notices.save_failed'.tr(),
     actionLabel: 'common.retry'.tr(),
-    onAction: () => runSave(messenger, save, undoMessage: undoMessage, undo: undo),
+    onAction: () =>
+        runSave(messenger, save, undoMessage: undoMessage, undo: undo),
   );
 }
 
 /// Shows a snackbar and closes it ourselves, because Flutter keeps
 /// snackbars that have an action open on some devices (accessibility).
 void _show(
-    ScaffoldMessengerState messenger, {
-      required String message,
-      required String actionLabel,
-      required VoidCallback onAction,
-    }) {
+  ScaffoldMessengerState messenger, {
+  required String message,
+  required String actionLabel,
+  required VoidCallback onAction,
+}) {
   messenger.clearSnackBars();
   final controller = messenger.showSnackBar(
     SnackBar(

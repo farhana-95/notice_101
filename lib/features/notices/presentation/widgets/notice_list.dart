@@ -47,7 +47,7 @@ class NoticeList extends ConsumerWidget {
                     sliver: SliverList.separated(
                       itemCount: visible.length,
                       separatorBuilder: (_, __) =>
-                      const SizedBox(height: AppSpacing.sm + 4),
+                          const SizedBox(height: AppSpacing.sm + 4),
                       itemBuilder: (context, index) {
                         final notice = visible[index];
                         final messenger = ScaffoldMessenger.of(context);
@@ -77,7 +77,8 @@ class NoticeList extends ConsumerWidget {
                               if (notice.id != expandedId) {
                                 runSave(
                                   messenger,
-                                      () => controller.setRead(notice.id, isRead: true),
+                                  () => controller.setRead(notice.id,
+                                      isRead: true),
                                 );
                               }
                             },
@@ -95,15 +96,16 @@ class NoticeList extends ConsumerWidget {
   }
 
   void _toggleRead(
-      ScaffoldMessengerState messenger,
-      NoticesController controller,
-      Notice notice,
-      ) {
+    ScaffoldMessengerState messenger,
+    NoticesController controller,
+    Notice notice,
+  ) {
     final toRead = !notice.isRead;
     runSave(
       messenger,
-          () => controller.setRead(notice.id, isRead: toRead),
-      undoMessage: (toRead ? 'notices.marked_read' : 'notices.marked_unread').tr(),
+      () => controller.setRead(notice.id, isRead: toRead),
+      undoMessage:
+          (toRead ? 'notices.marked_read' : 'notices.marked_unread').tr(),
       undo: () => controller.setRead(notice.id, isRead: !toRead),
     );
   }
@@ -152,7 +154,9 @@ class _SwipeBackground extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            isRead ? Icons.mark_email_unread_outlined : Icons.mark_email_read_outlined,
+            isRead
+                ? Icons.mark_email_unread_outlined
+                : Icons.mark_email_read_outlined,
             color: scheme.onPrimaryContainer,
           ),
           const SizedBox(width: AppSpacing.sm),

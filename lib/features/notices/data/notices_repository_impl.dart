@@ -24,7 +24,7 @@ class NoticesRepositoryImpl implements NoticesRepository {
       for (final json in (data['notices'] as List).cast<Map<String, dynamic>>())
         Notice.fromJson(json),
     ].map(
-          (notice) => notice.copyWith(
+      (notice) => notice.copyWith(
         publishedAt: notice.publishedAt.add(shift),
         isRead: overrides[notice.id] ?? notice.isRead,
       ),

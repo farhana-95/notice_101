@@ -48,7 +48,8 @@ class OverflowMenu extends ConsumerWidget {
           PopupMenuItem(
             value: _MenuAction.toggleEmpty,
             child: Text(
-              (failures.emptyList ? 'debug.show_notices' : 'debug.show_empty').tr(),
+              (failures.emptyList ? 'debug.show_notices' : 'debug.show_empty')
+                  .tr(),
             ),
           ),
         ],

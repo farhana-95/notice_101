@@ -20,17 +20,17 @@ class MockNoticesAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-      RequestOptions options,
-      Stream<Uint8List>? requestStream,
-      Future<void>? cancelFuture,
-      ) async {
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     final path = options.path;
     final isGet = options.method == 'GET';
 
     // Read the debug switch when the request starts, so a save that is
     // already in flight cannot consume a failure meant for the next one.
     final shouldFail =
-    isGet ? _failures.takeLoadFailure() : _failures.takeSaveFailure();
+        isGet ? _failures.takeLoadFailure() : _failures.takeSaveFailure();
 
     await Future<void>.delayed(isGet ? loadLatency : saveLatency);
     final feed = await _loadFeed();
@@ -48,7 +48,8 @@ class MockNoticesAdapter implements HttpClientAdapter {
       }
 
       final notices = [
-        for (final json in _noticeJson(feed)) {...json, 'is_read': _isRead[json['id']]},
+        for (final json in _noticeJson(feed))
+          {...json, 'is_read': _isRead[json['id']]},
       ];
       final onlyUnread = options.queryParameters['filter'] == 'unread';
       return _response(200, {
@@ -91,7 +92,7 @@ class MockNoticesAdapter implements HttpClientAdapter {
   Future<Map<String, dynamic>> _loadFeed() async {
     if (_feed case final feed?) return feed;
     final feed =
-    jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
+        jsonDecode(await rootBundle.loadString(_asset)) as Map<String, dynamic>;
     for (final json in _noticeJson(feed)) {
       _isRead[json['id'] as String] = json['is_read'] as bool;
     }

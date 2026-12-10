@@ -29,17 +29,14 @@ class NoticesScreen extends ConsumerWidget {
           children: [
             Text('notices.title'.tr()),
             const SizedBox(width: AppSpacing.sm),
-            if (hasNotices) ...[
-              const SizedBox(width: AppSpacing.sm),
-              Badge.count(count: unread, isLabelVisible: unread > 0),
-            ],
           ],
         ),
         actions: [
           if (hasNotices)
             TextButton(
               onPressed: unread > 0
-                  ? () => runSave(ScaffoldMessenger.of(context), controller.markAllRead)
+                  ? () => runSave(
+                      ScaffoldMessenger.of(context), controller.markAllRead)
                   : null,
               child: Text('notices.mark_all_read'.tr()),
             ),

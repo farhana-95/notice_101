@@ -10,6 +10,7 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (_) => 'app.title'.tr(),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
